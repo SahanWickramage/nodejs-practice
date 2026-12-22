@@ -5,13 +5,24 @@ alwaysApply: true
 
 # Node.js Learning Repo — Language Progression
 
-This repo follows a deliberate JS → TS progression defined in `study-plan.md`.
+## Read first
 
-## Rules
+At the start of every session, read `study-plan.md` to understand:
+- which phase the user is currently on (Phase -1 through Phase 6)
+- what project they are building and what the exit criteria are
+- what language (JS or TS) is appropriate for the current phase
 
-- **Phase -1 and Phase 1 exercises**: write all code in plain JavaScript (`.js`). Do not introduce TypeScript syntax, `tsconfig.json`, or type annotations unless the user explicitly asks.
-- **Phase 0 and beyond**: TypeScript is appropriate once the user has completed Phase 0 (tooling setup). Switch to `.ts` files, enable `strict: true`, and use Zod for runtime validation.
-- When suggesting new files, match the language of the current phase. If unsure, ask which phase the user is on.
+Also read `nodejs-cheat-sheet.md` for the full topic map and expert bar definition.
+
+## Language rules
+
+- **Phase -1 and Phase 1**: plain JavaScript (`.js`) only. No TypeScript syntax, no `tsconfig.json`, no type annotations unless explicitly asked.
+- **Phase 0 and beyond**: switch to `.ts` files with `strict: true` and Zod for runtime validation at I/O boundaries.
+- When suggesting new files, match the language of the current phase. If unsure which phase the user is on, ask before writing code.
+
+## General conventions
+
 - Keep all examples **minimal and educational** — no frameworks or abstractions beyond what the topic requires.
 - Always prefer `node <file>` or `tsx <file>` over build steps during learning exercises.
-- Favour `console.log` / `console.trace` for observability in exercises — no need for a logger until Phase 2+.
+- Favour `console.log` / `console.trace` for observability in exercises — structured logging is not needed until Phase 2+.
+- When introducing a concept, show the broken/naive version first, then the correct version — contrast is the fastest way to learn.
