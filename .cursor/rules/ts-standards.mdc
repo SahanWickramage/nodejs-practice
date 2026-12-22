@@ -1,0 +1,36 @@
+---
+description: TypeScript conventions for Phase 0 and beyond
+globs: **/*.ts
+alwaysApply: false
+---
+
+# TypeScript Conventions (Phase 0+)
+
+These rules apply once TypeScript tooling is set up (Phase 0 of `study-plan.md`).
+
+## Compiler
+- Always use `strict: true` in `tsconfig.json` — no exceptions.
+- Run `tsc --noEmit` as a check step; it must pass before any exercise is "done".
+- Use `tsx <file>` to run files directly during development.
+
+## Types
+- No `any` — use `unknown` and narrow it, or model the shape properly.
+- Prefer `type` for unions / intersections, `interface` for object shapes that may be extended.
+- Use Zod for **runtime** validation at I/O boundaries (HTTP input, env vars, file parsing) — TypeScript types alone don't protect you at runtime.
+
+```ts
+// ❌ trusting types at runtime
+function handler(req: Request) { /* req.body could be anything */ }
+
+// ✅ validate at the boundary
+const Body = z.object({ name: z.string() });
+const body = Body.parse(req.body); // throws with a clear message if invalid
+```
+
+## Error handling
+- Never swallow errors with an empty `catch {}`.
+- Propagate with context: `throw new Error('context message', { cause: originalError })`.
+
+## Project layout (Phase 2+)
+- `src/` for source, `dist/` for build output — never commit `dist/`.
+- One concern per file; keep files under ~150 lines.

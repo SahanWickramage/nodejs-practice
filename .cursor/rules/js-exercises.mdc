@@ -1,0 +1,23 @@
+---
+description: Plain JavaScript conventions for Phase -1 and Phase 1 exercises
+globs: **/*.js
+alwaysApply: false
+---
+
+# JavaScript Exercise Conventions
+
+These rules apply while working in plain `.js` files (Phase -1 and Phase 1).
+
+## Style
+- Use `const` / `let` — never `var`.
+- Use `async` / `await` over raw `.then()` chains, except when the exercise is specifically about promise chaining.
+- Use CommonJS (`require` / `module.exports`) unless the exercise is specifically about ESM — switching module systems mid-exercise adds noise.
+
+## Learning habits
+- Write your **predicted output as a comment** at the top of every exercise file before running it.
+- After running, update the comment if the prediction was wrong and add a one-line explanation of why.
+- Keep each exercise file focused on one concept — if it grows beyond ~60 lines, split it.
+
+## No premature abstraction
+- No utility helpers, no shared modules across exercise files unless the exercise is specifically about module design.
+- No external npm packages unless the topic requires it (e.g. `autocannon` for load testing).

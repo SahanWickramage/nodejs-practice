@@ -1,0 +1,17 @@
+---
+description: Learning progression for this Node.js practice repo — JS first, TypeScript after Phase 0
+alwaysApply: true
+---
+
+# Node.js Learning Repo — Language Progression
+
+This repo follows a deliberate JS → TS progression defined in `study-plan.md`.
+
+## Rules
+
+- **Phase -1 and Phase 1 exercises**: write all code in plain JavaScript (`.js`). Do not introduce TypeScript syntax, `tsconfig.json`, or type annotations unless the user explicitly asks.
+- **Phase 0 and beyond**: TypeScript is appropriate once the user has completed Phase 0 (tooling setup). Switch to `.ts` files, enable `strict: true`, and use Zod for runtime validation.
+- When suggesting new files, match the language of the current phase. If unsure, ask which phase the user is on.
+- Keep all examples **minimal and educational** — no frameworks or abstractions beyond what the topic requires.
+- Always prefer `node <file>` or `tsx <file>` over build steps during learning exercises.
+- Favour `console.log` / `console.trace` for observability in exercises — no need for a logger until Phase 2+.
